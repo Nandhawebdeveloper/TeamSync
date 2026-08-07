@@ -1,0 +1,29 @@
+# EditorConfig normalises whitespace across every editor that opens this repo.
+# Without it, one contributor's editor writes CRLF + tabs and every diff becomes
+# unreadable. This file is respected natively by VS Code, JetBrains, Vim, etc.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 100
+
+# Markdown uses trailing double-space for hard line breaks, so trimming would
+# silently change rendered output.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.sql]
+indent_size = 2
+max_line_length = 120
+
+# Windows batch/PowerShell scripts need CRLF to behave correctly.
+[*.{bat,cmd,ps1}]
+end_of_line = crlf

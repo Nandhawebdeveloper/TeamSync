@@ -1,0 +1,28 @@
+{
+  "name": "teamsync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TeamSync - a real-time collaboration platform for software teams",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --names \"api,web\" --prefix-colors \"cyan,magenta\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace apps/api",
+    "dev:web": "npm run dev --workspace apps/web",
+    "db:setup": "npm run db:setup --workspace apps/api",
+    "db:migrate": "npm run db:migrate --workspace apps/api",
+    "db:migrate:status": "npm run db:migrate:status --workspace apps/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.4.2"
+  }
+}

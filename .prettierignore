@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+storage/
+uploads/
+*.log
+
+# SQL is formatted by hand. Prettier has no SQL parser and would leave it
+# untouched anyway, but listing it documents the intent.
+*.sql

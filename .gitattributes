@@ -1,0 +1,39 @@
+# =============================================================================
+# Line-ending and diff behaviour
+# =============================================================================
+# Without this file, git's core.autocrlf on Windows checks source out with CRLF
+# and commits it back as LF. That is mostly invisible -- until something hashes
+# file CONTENT, at which point the same file legitimately produces two different
+# checksums on two machines.
+#
+# Our migration runner hashes every .sql file to detect edits to already-applied
+# migrations. A CRLF/LF difference would make CI report "this migration was
+# modified" on a file nobody touched. The runner normalises defensively, but
+# fixing it here means the problem never reaches it.
+
+# Let git decide what is text, and always store AND check out text as LF.
+* text=auto eol=lf
+
+# Migrations are checksummed. Never let anything reinterpret their bytes.
+*.sql text eol=lf
+
+# Windows-only scripts genuinely need CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: never touch line endings, never attempt a text diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+
+# Generated: collapse in pull request diffs so real changes stay reviewable.
+package-lock.json linguist-generated=true diff=lockfile

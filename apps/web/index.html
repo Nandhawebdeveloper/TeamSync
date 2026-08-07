@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TeamSync - real-time collaboration platform for software teams"
+    />
+    <meta name="theme-color" content="#4F46E5" />
+    <title>TeamSync</title>
+
+    <!--
+      Sets the colour scheme BEFORE React mounts.
+
+      Without this, a dark-mode user sees a white flash on every page load: the
+      HTML paints with default (light) styling, then React hydrates and switches
+      to dark. It is brief but unmistakable, and it is the single most common
+      polish failure in dark-mode implementations.
+
+      The script is inline and synchronous on purpose -- it must run before the
+      browser's first paint, which an external file cannot guarantee. It reads
+      the same localStorage key MUI's useColorScheme writes to, so the two stay
+      in sync automatically.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('teamsync-color-scheme');
+          var mode =
+            stored && stored !== 'system'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-color-scheme', mode);
+          document.documentElement.style.colorScheme = mode;
+        } catch (error) {
+          // localStorage can throw in private browsing or with cookies blocked.
+          // A failed theme restore must never prevent the app from loading.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
